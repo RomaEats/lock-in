@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#F2FF00" id="themeColor">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Lock In</title>
+<script>
+// set theme before first paint
+try{var s=JSON.parse(localStorage.getItem('lockin.v1')||'{}');var m=(s.settings&&s.settings.theme)||'auto';
+var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"></header>
+<main id="view"></main>
+<button id="fab" data-act="fab" aria-label="Add"></button>
+<nav id="nav" aria-label="Sections"></nav>
+<div id="layer"></div>
+<div id="toast" role="status"></div>
+<noscript>Lock In needs JavaScript.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
